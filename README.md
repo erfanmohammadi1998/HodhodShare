@@ -60,12 +60,14 @@ The name comes from *Hodhod* (هدهد), the hoopoe: the messenger bird of Persi
 
 ### Quick start
 
+**Choose one:** use the portable `.exe` (no Python needed), or download/extract the source and use [`run.bat`](#run-from-source-on-windows) (Python 3.11+ needed).
+
 1. **Download** [`HodhodShare.exe`](https://github.com/erfanmohammadi1998/HodhodShare/releases/latest/download/HodhodShare.exe) from the [Releases](https://github.com/erfanmohammadi1998/HodhodShare/releases) page.
 2. Put it in its own folder (it creates `shared/` and `received/` next to itself) and **double-click** it.
 3. Your browser opens the HodhodShare page with a **QR code**.
 4. Connect your phone to the **same Wi‑Fi** and **scan the QR code** with the camera.
 
-> **Windows SmartScreen**: the exe is not code-signed, so Windows may show *"Windows protected your PC"*. Click **More info → Run anyway**.
+> **Windows SmartScreen**: the portable build is unsigned. Only download it from this repository’s Releases. If Windows blocks it, use the source option below rather than disabling protection.
 >
 > **Windows Firewall**: if asked, allow access on **Private networks** only.
 
@@ -78,18 +80,21 @@ The name comes from *Hodhod* (هدهد), the hoopoe: the messenger bird of Persi
 | Switch language | Click **🌐 English / فارسی** at the top of the page. |
 | Quit the app | Click **Quit app** on the PC page. Double-clicking the exe again just reopens the page if it's already running. |
 
-### Run from source
+### Run from source on Windows
 
-```bat
-git clone https://github.com/erfanmohammadi1998/HodhodShare.git
-cd HodhodShare
+1. Install **Python 3.11+** and make sure `python --version` works in Command Prompt or PowerShell.
+2. Clone this repo or use **Code → Download ZIP**, then extract it. Open the folder containing `run.bat` and `app.py`.
+3. Double-click **`run.bat`**. It uses `venv` or `.venv` if present; otherwise it uses the `python` on your PATH. It installs missing dependencies using that interpreter and then starts the app. The first dependency install may require internet access; local transfers don’t.
+
+To keep dependencies out of your global Python, open a terminal in the project folder and run:
+
+```powershell
 python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python app.py
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe app.py
 ```
 
-Or simply double-click **`run.bat`**: it uses `venv` if present, installs missing dependencies, and starts the app.
+**Quick transfer check:** on a trusted private network, upload a small `.txt` file in the PC page, scan the QR with a phone on the same Wi‑Fi, and download the file. Then send a second small file from the phone and check that it appears under `received/`. Use the URL printed in the console if the browser does not open automatically.
 
 ### Build the exe
 
@@ -177,12 +182,14 @@ HodhodShare یک برنامه کوچک برای انتقال فایل در شب�
 
 ### شروع سریع
 
+**یکی از دو مسیر:** فایل قابل‌حمل `exe` (بدون نیاز به پایتون) یا دانلود و استخراج سورس و اجرای [`run.bat`](#اجرا-از-سورس-در-ویندوز) (نیازمند Python 3.11 یا جدیدتر).
+
 1. فایل [`HodhodShare.exe`](https://github.com/erfanmohammadi1998/HodhodShare/releases/latest/download/HodhodShare.exe) را از بخش [Releases](https://github.com/erfanmohammadi1998/HodhodShare/releases) دانلود کنید.
 2. آن را داخل یک پوشه جداگانه بگذارید (پوشه‌های `shared` و `received` کنار آن ساخته می‌شوند) و روی آن **دابل‌کلیک** کنید.
 3. صفحه HodhodShare با یک **QR** در مرورگر باز می‌شود.
 4. گوشی را به **همان Wi‑Fi** وصل کنید و QR را با دوربین **اسکن** کنید.
 
-> **پیام Windows protected your PC:** چون فایل امضای دیجیتال ندارد، روی **More info** و بعد **Run anyway** بزنید.
+> **Windows SmartScreen:** فایل اجرایی امضای دیجیتال ندارد. فقط از بخش Releases همین ریپو دانلود کنید. اگر ویندوز جلوی اجرا را گرفت، به‌جای غیرفعال‌کردن محافظت، از مسیر اجرای سورس استفاده کنید.
 >
 > **Windows Firewall:** اگر اجازه خواست، فقط برای **Private networks** اجازه دهید.
 
@@ -195,18 +202,23 @@ HodhodShare یک برنامه کوچک برای انتقال فایل در شب�
 | زبان را عوض کنم | دکمه **🌐 English / فارسی** بالای صفحه را بزنید. |
 | برنامه را ببندم | در صفحه کامپیوتر **خروج از برنامه** را بزنید. اگر برنامه باز باشد و دوباره روی exe دابل‌کلیک کنید، فقط صفحه آن باز می‌شود. |
 
-### اجرا از سورس
+### اجرا از سورس در ویندوز
 
-```bat
-git clone https://github.com/erfanmohammadi1998/HodhodShare.git
-cd HodhodShare
+۱. **Python 3.11 یا جدیدتر** نصب کنید و در ترمینال با `python --version` بررسی کنید که پایتون در دسترس است.
+۲. ریپو را کلون کنید یا از **Code → Download ZIP** بگیرید و از حالت فشرده خارج کنید. وارد پوشه‌ای شوید که `run.bat` و `app.py` در آن هستند.
+۳. روی **`run.bat`** دابل‌کلیک کنید. اگر `venv` یا `.venv` وجود داشته باشد از آن استفاده می‌کند؛ وگرنه از `python` موجود در PATH استفاده می‌کند. نصب اولیهٔ وابستگی‌ها ممکن است اینترنت بخواهد، اما انتقال فایل در شبکهٔ محلی به اینترنت نیاز ندارد.
+
+برای نصب جدا از پایتون سیستم، داخل پوشهٔ پروژه اجرا کنید:
+
+```powershell
 python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-python app.py
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe app.py
 ```
 
-یا روی **`run.bat`** دابل‌کلیک کنید. برای ساخت فایل exe هم **`build.bat`** را اجرا کنید؛ خروجی در `dist\HodhodShare.exe` ساخته می‌شود.
+**تست سریع انتقال:** روی شبکهٔ خصوصی و مطمئن، یک فایل متنی کوچک در صفحهٔ کامپیوتر آپلود کنید و بعد از اسکن QR با گوشی متصل به همان Wi‑Fi، فایل را بگیرید. بعد یک فایل کوچک از گوشی بفرستید و پوشهٔ `received/` را بررسی کنید. اگر مرورگر خودکار باز نشد، از آدرسی استفاده کنید که در ترمینال چاپ شده است.
+
+برای ساخت فایل exe، **`build.bat`** را اجرا کنید؛ خروجی در `dist\HodhodShare.exe` ساخته می‌شود.
 
 ### نکات امنیتی
 
